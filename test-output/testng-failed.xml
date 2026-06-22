@@ -6,13 +6,6 @@
   </listeners>
   <test thread-count="5" name="Test(failed)">
     <classes>
-      <class name="tests.LogoutTest">
-        <methods>
-          <include name="teardown"/>
-          <include name="setup"/>
-          <include name="verifyLogout"/>
-        </methods>
-      </class> <!-- tests.LogoutTest -->
       <class name="tests.FailureTest">
         <methods>
           <include name="verifyFailure"/>

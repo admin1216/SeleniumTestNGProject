@@ -26,7 +26,7 @@ public class DashboardPage {
 
 	    // Logout Link
 	    By logout =
-	            By.xpath("//a[text()='Log']");
+	            By.xpath("//a[text()='Logout']");
 
 	    // Verify Dashboard Page
 	    public boolean verifyDashboard() {
