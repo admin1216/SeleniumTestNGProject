@@ -1,5 +1,6 @@
 package utilities;
 
+import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
@@ -8,7 +9,7 @@ import com.aventstack.extentreports.ExtentTest;
 
 import BaseClass.baseclass;
 
-public class ListenerClass extends baseclass implements ITestListener
+public class ListenerClass implements ITestListener
 {
 	 ExtentTest test;
 
@@ -31,20 +32,23 @@ public class ListenerClass extends baseclass implements ITestListener
 	    @Override
 	    public void onTestFailure(ITestResult result) 
 	    {
-	    	 
-	    	String screenshotPath =
-	    		    ScreenshotUtility.captureScreenshot(baseclass.driver, result.getName());
+	    	    test.fail(result.getThrowable());
 
-	         test.fail(result.getThrowable());
+	    	    Object currentClass = result.getInstance();
 
-	         try {
-	             test.addScreenCaptureFromPath(screenshotPath);
-	         }
-	         catch(Exception e)
-	         {
-	             e.printStackTrace();
-	         }
-	     }
+	    	    WebDriver driver =
+	    	            ((baseclass) currentClass).driver;
+
+	    	    if(driver != null)
+	    	    {
+	    	        ScreenshotUtility.captureScreenshot(
+	    	                driver,
+	    	                result.getName());
+	    	    }
+
+	    	    System.out.println("Test Failed");
+	    	}
+	     
 
            /*test.fail(result.getThrowable());
             System.out.println("Test Failed")*/;

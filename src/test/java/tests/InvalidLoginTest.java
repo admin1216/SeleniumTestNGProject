@@ -18,7 +18,7 @@ import utilities.DBUtility;
 
 	public class InvalidLoginTest extends baseclass 
 	{
-          @Test
+		 @Test(groups = {"regression"})
        public void verifyInvalidLogin() throws SQLException
           {
 

@@ -13,7 +13,7 @@ import pages.LoginPage;
 
 public class LogoutTest extends baseclass
 {
-	@Test
+	@Test(groups = {"retest","regression"})
     public void verifyLogout()
 	{
         LoginPage login =new LoginPage(driver);

@@ -5,10 +5,13 @@ import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
-public class LoginPage
+import BaseClass.baseclass;
+
+public class LoginPage extends baseclass
 {
 	     WebDriver driver;
 
@@ -16,6 +19,7 @@ public class LoginPage
 	    {
 
 	        this.driver = driver;
+	        PageFactory.initElements(driver, this);
 	    }
 
 	    By username=By.name("username");

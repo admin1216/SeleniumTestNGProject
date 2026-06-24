@@ -4,7 +4,9 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.Duration;
 
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
@@ -15,7 +17,7 @@ import utilities.DBUtility;
 
 public class ValidLoginTest extends baseclass
 {
-	  @Test
+	   @Test(groups = {"regression"})
 	    public void verifyValidLogin() throws InterruptedException, SQLException {
                  
 		  //used for read from MySQl line 21 to 31 and start from 35 is same as selenium
@@ -42,7 +44,7 @@ public class ValidLoginTest extends baseclass
 	        
 	        login.clickLogin();
 
-	        Thread.sleep(5000);
+	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
 	        System.out.println("Current URL = "+ driver.getCurrentUrl());
 

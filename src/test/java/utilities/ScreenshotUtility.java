@@ -11,21 +11,27 @@ import org.openqa.selenium.WebDriver;
 public class ScreenshotUtility 
 {
 	public static String captureScreenshot(WebDriver driver,String testName)
-{
-      String path ="screenshots/" + testName + ".png";
+	{
+	    if(driver == null)
+	    {
+	        System.out.println("Driver is null. Screenshot skipped.");
+	        return null;
+	    }
 
-      File src =((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
+	    String path ="screenshots/" + testName + ".png";
 
-   try
-   {
-      FileUtils.copyFile(src, new File(path));
-   }
-      catch(IOException e)
-   {
-       e.printStackTrace();
-    }
+	    File src = ((TakesScreenshot)driver)
+	            .getScreenshotAs(OutputType.FILE);
 
-      return path;
-}
+	    try
+	    {
+	        FileUtils.copyFile(src, new File(path));
+	    }
+	    catch(IOException e)
+	    {
+	        e.printStackTrace();
+	    }
 
+	    return path;
+	}
 }
